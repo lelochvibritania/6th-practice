@@ -18,18 +18,23 @@ def input_dimensions(state):
 
 
 def create_manually(rows, cols):
-    """ручной ввод"""
+    """Ручной ввод."""
     arr = np.zeros((rows, cols), dtype=int)
+
     print(f"\nЗаполнение массива {rows} на {cols} вручную:")
+
     for i in range(rows):
         for j in range(cols):
             while True:
                 try:
-                    val = int(input(f"Введите элемент с индексом [{i}][{j}]:"))
+                    val = int(input(f"Введите элемент [{i}][{j}]: "))
                     arr[i, j] = val
                     break
                 except ValueError:
                     print("Ошибка: введите целое число")
+                except OverflowError:
+                    print("Ошибка: слишком большое число")
+
     return arr
 
 
@@ -189,4 +194,5 @@ def main():
             print("Ошибка: выберите пункт от 1 до 5.")
 
 
-main()
+if __name__ == "__main__":
+    main()
