@@ -1,8 +1,10 @@
+"""Программа для создания и обработки двумерных массивов."""
+
 import numpy as np
 
 
 def input_dimensions(state):
-    """ввод размера массива"""
+    """Ввод размера массива."""
     try:
         rows = int(input("Введите кол-во строк массива: ").strip())
         cols = int(input("Введите кол-во столбцов массива: ").strip())
@@ -27,8 +29,8 @@ def create_manually(rows, cols):
         for j in range(cols):
             while True:
                 try:
-                    val = int(input(f"Введите элемент [{i}][{j}]: "))
-                    arr[i, j] = val
+                    value = int(input(f"Введите элемент [{i}][{j}]: "))
+                    arr[i, j] = value
                     break
                 except ValueError:
                     print("Ошибка: введите целое число")
@@ -39,12 +41,12 @@ def create_manually(rows, cols):
 
 
 def create_auto(rows, cols):
-    """Автоматическое заполнение"""
+    """Автоматическое заполнение."""
     return np.random.randint(0, 101, size=(rows, cols))
 
 
 def create_array_menu(state):
-    """меню создания массива"""
+    """Меню создания массива."""
     if state["rows"] <= 0 or state["cols"] <= 0:
         print("Перед заполнением задайте размеры массива")
         return
@@ -70,7 +72,7 @@ def create_array_menu(state):
 
 
 def view_array(state):
-    """просмотр массива"""
+    """Просмотр массива."""
     if state["array"] is None:
         print("Перед просмотром создайте массив")
     else:
@@ -79,34 +81,38 @@ def view_array(state):
 
 
 def task_one(arr):
-    """1 задание: вывод индексов отрицательных элементов"""
-    ind = np.argwhere(arr < 0)
-    if ind.size == 0:
+    """Вывод индексов отрицательных элементов."""
+    indices = np.argwhere(arr < 0)
+    if indices.size == 0:
         print("Отрицательные элементы отсутствуют")
         return
     print("Индексы отрицательных элементов:")
-    for i, j in ind:
+    for i, j in indices:
         print(f"Строка {i}, столбец {j} (индекс: [{i}][{j}])")
 
 
 def task_two(arr):
-    """2 задание: вывод элементов, кратных 5, и их индексов"""
-    ind = np.argwhere(arr % 5 == 0)
-    if ind.size == 0:
+    """Вывод элементов, кратных 5, и их индексов."""
+    indices = np.argwhere(arr % 5 == 0)
+    if indices.size == 0:
         print("Элементы, кратные 5, отсутствуют")
         return
     print("Элементы, кратные 5, и их индексы:")
-    for i, j in ind:
+    for i, j in indices:
         print(f"Элемент: {arr[i, j]}, индекс: [{i}][{j}]")
 
 
 def task_three(arr):
-    """3 задание: найти кол-во положительных элементов массива, расположенных выше главной диагонали"""
+    """Подсчёт положительных элементов выше главной диагонали."""
     rows, cols = arr.shape
-    k = sum(1 for i in range(rows)
-            for j in range(i + 1, cols) if arr[i, j] > 0)
+    count = sum(
+        1 for i in range(rows)
+        for j in range(i + 1, cols) if arr[i, j] > 0
+    )
     print(
-        f"Количество положительных элементов массива, расположенных выше главной диагонали: {k}")
+        "Количество положительных элементов массива, "
+        f"расположенных выше главной диагонали: {count}"
+    )
 
 
 def task_four(arr):
@@ -125,14 +131,14 @@ def task_four(arr):
 
 
 def task_five(arr):
-    """5 задание: сумма положительных элементов в строках без 0 внутри"""
+    """Сумма положительных элементов в строках без нулей."""
     arr_no_zeros = [row for row in arr if not np.any(row == 0)]
-    summ = sum(int(np.sum(row[row > 0])) for row in arr_no_zeros)
-    print(f"Cумма положительных элементов в строках без 0 внутри: {summ}")
+    total = sum(int(np.sum(row[row > 0])) for row in arr_no_zeros)
+    print(f"Сумма положительных элементов в строках без 0 внутри: {total}")
 
 
 def functions(state):
-    """работа с ф-циями"""
+    """Меню выполнения функций."""
     if state["array"] is None:
         print("\nПеред началом работы создайте массив")
         return
@@ -166,7 +172,7 @@ def functions(state):
 
 
 def main():
-    """главное меню"""
+    """Главное меню."""
     state = {"rows": 0, "cols": 0, "array": None}
     menu_actions = {
         "1": lambda: input_dimensions(state),
